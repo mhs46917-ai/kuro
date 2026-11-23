@@ -60,3 +60,14 @@ tab.png    # 96x74
 
 このZIPはLINE Creators Studioへのアップロード前の下準備用です。実際の申請は
 LINE Creators Market の画面から各画像をアップロードしてください。
+
+## 補助スクリプト (tools/)
+
+グリッド画像のマス分け、文字消し、白いキャラ用のセット作成、1枚だけの修正、LINE絵文字の作成用のスクリプトです。リポジトリのルートで実行します。使い方は各ファイルの先頭に書いてあります。
+
+```bash
+python tools/split_grid.py cells 3 3 sheet1.jpg sheet2.jpg --skip 5,17   # マス分け
+python tools/erase_text.py cells/03.png cells/03.png                     # 文字だけ消す
+python tools/build_white.py cells set.zip 0.168 cells/07.png cells/07.png  # 白背景・白いキャラ
+python tools/emoji.py cells emoji.zip 8                                  # LINE絵文字
+```
