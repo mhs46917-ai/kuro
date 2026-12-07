@@ -184,8 +184,8 @@ def _styles(font):
     }
 
 
-def _bar(text, style, color=NAVY):
-    t = Table([[Paragraph(text, style)]], colWidths=[FRAME_W])
+def _bar(text, style, color=NAVY, width=None):
+    t = Table([[Paragraph(text, style)]], colWidths=[width or FRAME_W])
     t.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), color),
         ("TOPPADDING", (0, 0), (-1, -1), 2.2 * mm),
@@ -338,9 +338,87 @@ def build_pdf_sheet(manual):
     return _render(manual, story, font)
 
 
+def build_pdf_grid(manual):
+    """1ページもの。手順を2列のカードに並べて1枚に収める。"""
+    font = register_japanese_font()
+    st = _styles(font)
+    imgdir = image_dir(manual)
+    cols = manual.get("grid_columns", 2)
+    story = []
+
+    story.append(Paragraph(manual["title"], st["title"]))
+    if manual.get("subtitle"):
+        story += [Spacer(1, 1.5 * mm), Paragraph(manual["subtitle"], st["sub"])]
+    story.append(Spacer(1, 1 * mm))
+    hr = Table([[""]], colWidths=[FRAME_W], rowHeights=[1.2])
+    hr.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), NAVY)]))
+    story += [hr, Spacer(1, 4 * mm)]
+
+    if manual.get("safety"):
+        story += [_bar("安全上の注意", st["h2"], ACCENT), Spacer(1, 2 * mm)]
+        body = "<br/>".join("・" + x for x in manual["safety"])
+        warn = Table([[Paragraph(body, st["note"])]], colWidths=[FRAME_W])
+        warn.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fdf0ee")),
+            ("BOX", (0, 0), (-1, -1), 0.6, ACCENT),
+            ("LEFTPADDING", (0, 0), (-1, -1), 3 * mm),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 3 * mm),
+            ("TOPPADDING", (0, 0), (-1, -1), 2 * mm),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 2 * mm),
+        ]))
+        story += [warn, Spacer(1, 4 * mm)]
+
+    cellw = FRAME_W / cols
+    inner_w = cellw - 4 * mm
+    default_h = manual.get("image_max_height_mm", 70)
+
+    cards = []
+    for i, step in enumerate(manual["steps"]):
+        head = _bar(f'{step_number(i)}　{step["title"]}', st["steph"], NAVY, inner_w)
+        text = [Paragraph(l, st["body"]) for l in step["lines"]]
+        h = step.get("image_height_mm", default_h) * mm
+        photo = _fit_image(os.path.join(imgdir, step["image"]), inner_w - 8 * mm, h)
+        holder = Table([[photo]], colWidths=[inner_w])
+        holder.setStyle(TableStyle([
+            ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+        ]))
+        card = Table([[head], [text], [holder]], colWidths=[inner_w])
+        card.setStyle(TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 1), (-1, 1), 2 * mm),
+            ("BOTTOMPADDING", (0, 1), (-1, 1), 1.5 * mm),
+            ("LEFTPADDING", (0, 1), (-1, 1), 2 * mm),
+            ("RIGHTPADDING", (0, 1), (-1, 1), 2 * mm),
+            ("BOTTOMPADDING", (0, 2), (-1, 2), 2.5 * mm),
+            ("BOX", (0, 0), (-1, -1), 0.5, LINE),
+        ]))
+        cards.append(card)
+
+    while len(cards) % cols:
+        cards.append("")
+    rows = [cards[i:i + cols] for i in range(0, len(cards), cols)]
+    grid = Table(rows, colWidths=[cellw] * cols)
+    grid.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4 * mm),
+    ]))
+    story.append(grid)
+
+    return _render(manual, story, font)
+
+
 def build_pdf(manual):
     if manual.get("layout") == "sheet":
         return build_pdf_sheet(manual)
+    if manual.get("layout") == "grid":
+        return build_pdf_grid(manual)
     font = register_japanese_font()
     st = _styles(font)
     imgdir = image_dir(manual)
