@@ -69,8 +69,6 @@ MANUAL = {
         {
             "title": "男女浴室　お湯出し",
             "lines": ["男女浴室の洗面台・シャワーのお湯を出す。"],
-            "placeholder": True,
-            "image_height_mm": 72,
         },
         {
             "title": "男女内湯　塩素測定",
