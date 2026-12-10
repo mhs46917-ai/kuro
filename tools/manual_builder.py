@@ -136,8 +136,10 @@ def build_markdown(manual):
             for item in step["images"]:
                 cap = item.get("caption", step["title"])
                 out += [f'![{cap}](images/{slug}/{item["image"]})', ""]
-        else:
+        elif step.get("image"):
             out += [f'![{step["title"]}](images/{slug}/{step["image"]})', ""]
+        elif step.get("placeholder"):
+            out += ["（写真は後で差し込む）", ""]
         out += ["---", ""]
 
     if manual.get("checklist"):
@@ -181,6 +183,8 @@ def _styles(font):
                                textColor=colors.HexColor("#8a1c12")),
         "cap": ParagraphStyle("cp", fontName=font, fontSize=9, leading=12,
                               alignment=1, textColor=colors.HexColor("#1f3a5f")),
+        "ph": ParagraphStyle("ph", fontName=font, fontSize=9, leading=12,
+                             alignment=1, textColor=colors.HexColor("#9aa7b8")),
     }
 
 
@@ -190,6 +194,19 @@ def _bar(text, style, color=NAVY, width=None):
         ("BACKGROUND", (0, 0), (-1, -1), color),
         ("TOPPADDING", (0, 0), (-1, -1), 2.2 * mm),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2 * mm),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+    ]))
+    return t
+
+
+def _placeholder(width, height, style, label="写真"):
+    """写真を後から差し込むための空き枠。"""
+    t = Table([[Paragraph(label, style)]], colWidths=[width], rowHeights=[height])
+    t.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f4f6f9")),
+        ("BOX", (0, 0), (-1, -1), 0.8, colors.HexColor("#b9c4d2")),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 0),
         ("RIGHTPADDING", (0, 0), (-1, -1), 0),
     ]))
@@ -377,14 +394,24 @@ def build_pdf_grid(manual):
         head = _bar(f'{step_number(i)}　{step["title"]}', st["steph"], NAVY, inner_w)
         text = [Paragraph(l, st["body"]) for l in step["lines"]]
         h = step.get("image_height_mm", default_h) * mm
-        photo = _fit_image(os.path.join(imgdir, step["image"]), inner_w - 8 * mm, h)
-        holder = Table([[photo]], colWidths=[inner_w])
-        holder.setStyle(TableStyle([
-            ("ALIGN", (0, 0), (-1, -1), "CENTER"),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-        ]))
-        card = Table([[head], [text], [holder]], colWidths=[inner_w])
+
+        if step.get("image"):
+            art = _fit_image(os.path.join(imgdir, step["image"]), inner_w - 8 * mm, h)
+        elif step.get("placeholder"):
+            art = _placeholder(inner_w - 8 * mm, h, st["ph"])
+        else:
+            art = None
+
+        rows = [[head], [text]]
+        if art is not None:
+            holder = Table([[art]], colWidths=[inner_w])
+            holder.setStyle(TableStyle([
+                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]))
+            rows.append([holder])
+        card = Table(rows, colWidths=[inner_w])
         card.setStyle(TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 0),
@@ -393,7 +420,7 @@ def build_pdf_grid(manual):
             ("BOTTOMPADDING", (0, 1), (-1, 1), 1.5 * mm),
             ("LEFTPADDING", (0, 1), (-1, 1), 2 * mm),
             ("RIGHTPADDING", (0, 1), (-1, 1), 2 * mm),
-            ("BOTTOMPADDING", (0, 2), (-1, 2), 2.5 * mm),
+            ("BOTTOMPADDING", (0, -1), (-1, -1), 2.5 * mm),
             ("BOX", (0, 0), (-1, -1), 0.5, LINE),
         ]))
         cards.append(card)
@@ -570,7 +597,7 @@ def validate(manual):
             label = f"手順{step_number(i)}"
             if step.get("images"):
                 targets += [(label, it["image"]) for it in step["images"]]
-            else:
+            elif step.get("image"):
                 targets.append((label, step["image"]))
     for label, name in targets:
         used.add(name)

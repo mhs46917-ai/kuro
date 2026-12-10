@@ -1,0 +1,95 @@
+# -*- coding: utf-8 -*-
+"""メンテ朝作業（男性オープン前） マニュアル定義（A4縦2枚・grid レイアウト）。
+
+手順②〜⑨は写真を後から差し込むため、空き枠だけ確保してある。
+写真が用意できたら docs/images/morning-maintenance/ に置き、各手順の
+"placeholder": True を "image": "<ファイル名>" に差し替えて再ビルドする。
+
+ビルド: python3 tools/build_manual.py morning-maintenance
+"""
+
+MANUAL = {
+    "slug": "morning-maintenance",
+    "title": "メンテ朝作業（男性オープン前）",
+    "subtitle": "オープン前の巡回・点検手順",
+    "author": "株式会社ウェルアップ",
+    "layout": "grid",
+    "image_max_height_mm": 40,
+    "meta": [
+        ["作業名", "メンテ朝作業（男性オープン前）"],
+        ["実施タイミング", "男性浴室オープン前"],
+        ["様式", "A4縦 2枚"],
+        ["改訂日", "2026-12-10"],
+    ],
+    "purpose": "男性浴室のオープン前に、館内の設備・備品を順に点検して整える。",
+    "steps": [
+        {
+            "title": "1F外　駐輪場チェーン開",
+            "lines": ["駐輪場のチェーンを開ける。"],
+        },
+        {
+            "title": "事務所　サウナ・照明・空調",
+            "lines": [
+                "男女サウナを<b>ON</b>にする。",
+                "照明・エアコンを確認する。",
+            ],
+            "placeholder": True,
+        },
+        {
+            "title": "※冬季　暖房・換気",
+            "lines": [
+                "<b>冬季のみ実施。</b>4F事務所：プールエアコン<b>ON</b>",
+                "5F機械室：換気扇2台<b>OFF</b>／4F機械室：水温チェック",
+                "3-4Fプール通路：ヒーター<b>ON</b>",
+            ],
+            "placeholder": True,
+        },
+        {
+            "title": "3F機械　ヘアキャッチャー清掃",
+            "lines": ["内風呂のヘアキャッチャーを清掃する。"],
+            "placeholder": True,
+        },
+        {
+            "title": "2Fジム・AURAスタジオ",
+            "lines": [
+                "ジムエリアの照明を<b>ON</b>にする。",
+                "AURAスタジオ：ヒーター<b>ON</b>確認、加湿器<b>ON</b>",
+                "温度・湿度をチェックする。",
+            ],
+            "placeholder": True,
+        },
+        {
+            "title": "黒タオル設置・固形塩素投入",
+            "lines": [
+                "黒タオルを設置する（水素水サーバー2、男女洗面台各3）。",
+                "男女水風呂に<b>固形塩素</b>を投入する。",
+            ],
+            "placeholder": True,
+        },
+        {
+            "title": "男女浴室　お湯出し",
+            "lines": ["男女浴室の洗面台・シャワーのお湯を出す。"],
+            "placeholder": True,
+            "image_height_mm": 72,
+        },
+        {
+            "title": "男女内湯　塩素測定",
+            "lines": ["男女内湯の<b>塩素を測定</b>し、ピッチを変更する。"],
+            "placeholder": True,
+            "image_height_mm": 72,
+        },
+        {
+            "title": "女子浴室　補充",
+            "lines": [
+                "シャンプー等を補充する。",
+                "サウナ除菌水を補充する（<b>7割以下で交換</b>）。",
+            ],
+            "placeholder": True,
+            "image_height_mm": 72,
+        },
+        {
+            "title": "女子更衣室　ゴミチェック",
+            "lines": ["女子更衣室のゴミをチェックする。"],
+        },
+    ],
+}
