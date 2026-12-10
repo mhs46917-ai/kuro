@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+"""メンテ朝作業（オープン以降） マニュアル定義（A4縦2枚・grid レイアウト）。
+
+写真は後から差し込む。各手順の "placeholder": True を
+"image": "<ファイル名>" に差し替えて再ビルドする。
+画像は docs/images/morning-after-open/ に置く。
+
+ビルド: python3 tools/build_manual.py morning-after-open
+"""
+
+MANUAL = {
+    "slug": "morning-after-open",
+    "title": "メンテ朝作業（オープン以降）",
+    "subtitle": "オープン後に行う点検・補充",
+    "author": "株式会社ウェルアップ",
+    "layout": "grid",
+    "image_max_height_mm": 76,
+    "meta": [
+        ["作業名", "メンテ朝作業（オープン以降）"],
+        ["実施タイミング", "①〜⑥：オープン後でも可（目安 午前中）／⑦⑧：引継ぎ可"],
+        ["様式", "A4縦 2枚"],
+        ["改訂日", "2026-12-10"],
+    ],
+    "purpose": "オープン後に、メーター・ボイラー・備品・水質を順に点検して整える。",
+    "notice": [
+        "<b>①〜⑥</b>：OPEN後でも可。<b>目安は午前中</b>。",
+        "<b>⑦⑧</b>：午前でなくても可。<b>引継ぎでもよい</b>。",
+    ],
+    "steps": [
+        {
+            "title": "メーターチェック",
+            "lines": [
+                "1F外：<b>水道</b>メーターをチェックする。",
+                "屋上：<b>ガス・電気</b>メーターをチェックする。",
+            ],
+            "placeholder": True,
+        },
+        {
+            "title": "ボイラーエラーチェック",
+            "lines": ["ボイラーのエラーをチェックする。"],
+            "placeholder": True,
+        },
+        {
+            "title": "男子浴室　補充・交換",
+            "lines": [
+                "男子浴室のシャンプー等をチェックし、交換する。",
+                "サウナ除菌水もチェックし、交換する。",
+            ],
+            "placeholder": True,
+        },
+        {
+            "title": "4Fプール　水温・塩素",
+            "lines": ["4Fプールの<b>水温</b>と<b>塩素</b>をチェックする。"],
+            "placeholder": True,
+            "page_break_after": True,
+        },
+        {
+            "title": "2F女子トイレチェック",
+            "lines": ["2Fの女子トイレをチェックする。"],
+            "placeholder": True,
+        },
+        {
+            "title": "ストックルーム",
+            "lines": [
+                "前日の床マットを1Fへ降ろす。",
+                "フロントのバスタオル、メンテ交換用の床マットを補充する。",
+            ],
+            "placeholder": True,
+        },
+        {
+            "title": "引継可　ゴミ回収",
+            "lines": [
+                "<b>男子更衣室・ラウンジ・2Fジム</b>のゴミを",
+                "チェックして回収する。",
+            ],
+            "placeholder": True,
+        },
+        {
+            "title": "引継可　1F自販機ゴミ",
+            "lines": ["1F自販機のゴミをチェックする。"],
+            "placeholder": True,
+        },
+    ],
+}

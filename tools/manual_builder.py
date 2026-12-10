@@ -385,6 +385,19 @@ def build_pdf_grid(manual):
         ]))
         story += [warn, Spacer(1, 4 * mm)]
 
+    if manual.get("notice"):
+        body = "<br/>".join("・" + x for x in manual["notice"])
+        box = Table([[Paragraph(body, st["cell"])]], colWidths=[FRAME_W])
+        box.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), LIGHT),
+            ("BOX", (0, 0), (-1, -1), 0.8, NAVY),
+            ("LEFTPADDING", (0, 0), (-1, -1), 3 * mm),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 3 * mm),
+            ("TOPPADDING", (0, 0), (-1, -1), 2 * mm),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 2 * mm),
+        ]))
+        story += [box, Spacer(1, 4 * mm)]
+
     default_h = manual.get("image_max_height_mm", 70)
 
     def make_card(index, step, inner_w):
