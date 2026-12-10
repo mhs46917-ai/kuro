@@ -57,6 +57,7 @@ MANUAL = {
                 "温度・湿度をチェックする。",
             ],
             "placeholder": True,
+            "page_break_after": True,
         },
         {
             "title": "黒タオル設置・固形塩素投入",
@@ -65,6 +66,7 @@ MANUAL = {
                 "男女水風呂に<b>固形塩素</b>を投入する。",
             ],
             "placeholder": True,
+            "image_height_mm": 80,
         },
         {
             "title": "男女浴室　お湯出し",
@@ -74,7 +76,7 @@ MANUAL = {
             "title": "男女内湯　塩素測定",
             "lines": ["男女内湯の<b>塩素を測定</b>し、ピッチを変更する。"],
             "placeholder": True,
-            "image_height_mm": 72,
+            "image_height_mm": 80,
         },
         {
             "title": "女子浴室　補充",
@@ -83,7 +85,7 @@ MANUAL = {
                 "サウナ除菌水を補充する（<b>7割以下で交換</b>）。",
             ],
             "placeholder": True,
-            "image_height_mm": 72,
+            "image_height_mm": 80,
         },
         {
             "title": "女子更衣室　ゴミチェック",

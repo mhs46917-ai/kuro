@@ -49,6 +49,9 @@
     その大きさの空き枠が入る。写真が揃ったら `"image": "<ファイル名>"` に差し替えて再ビルドする
     （例：`manuals/morning_maintenance.py`）
   - `image` も `placeholder` も無い手順は写真欄なしのカードになる
+  - `"page_break_after": True` を手順に書くと、そこでページを分けられる
+    （例：`manuals/morning_maintenance.py` は⑤の後で切って5手順ずつ）
+  - 行にカードが1枚しか残らないときは、そのカードが**全幅に広がる**。余白を作らないため
 - **`"sheet"`** — 現場に貼る1枚もの。1ページ＝1面（表面・裏面）で、写真を大きく中央に置く。
   `steps` ではなく `pages` に面ごとの内容を書く（例：`manuals/lisena_startup.py`）
 

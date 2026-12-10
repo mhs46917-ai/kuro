@@ -385,20 +385,18 @@ def build_pdf_grid(manual):
         ]))
         story += [warn, Spacer(1, 4 * mm)]
 
-    cellw = FRAME_W / cols
-    inner_w = cellw - 4 * mm
     default_h = manual.get("image_max_height_mm", 70)
 
-    cards = []
-    for i, step in enumerate(manual["steps"]):
-        head = _bar(f'{step_number(i)}　{step["title"]}', st["steph"], NAVY, inner_w)
+    def make_card(index, step, inner_w):
+        head = _bar(f'{step_number(index)}　{step["title"]}', st["steph"], NAVY, inner_w)
         text = [Paragraph(l, st["body"]) for l in step["lines"]]
         h = step.get("image_height_mm", default_h) * mm
 
         if step.get("image"):
             art = _fit_image(os.path.join(imgdir, step["image"]), inner_w - 8 * mm, h)
         elif step.get("placeholder"):
-            art = _placeholder(inner_w - 8 * mm, h, st["ph"])
+            # 写真らしい形（4:3程度）に収め、セル内で中央に置く
+            art = _placeholder(min(inner_w - 8 * mm, h * 4 / 3), h, st["ph"])
         else:
             art = None
 
@@ -423,20 +421,34 @@ def build_pdf_grid(manual):
             ("BOTTOMPADDING", (0, -1), (-1, -1), 2.5 * mm),
             ("BOX", (0, 0), (-1, -1), 0.5, LINE),
         ]))
-        cards.append(card)
+        return card
 
-    while len(cards) % cols:
-        cards.append("")
-    rows = [cards[i:i + cols] for i in range(0, len(cards), cols)]
-    grid = Table(rows, colWidths=[cellw] * cols)
-    grid.setStyle(TableStyle([
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm),
-        ("TOPPADDING", (0, 0), (-1, -1), 0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4 * mm),
-    ]))
-    story.append(grid)
+    # page_break_after でページを分ける
+    groups, index = [[]], []
+    for i, step in enumerate(manual["steps"]):
+        groups[-1].append((i, step))
+        if step.get("page_break_after"):
+            groups.append([])
+    groups = [g for g in groups if g]
+
+    for gi, group in enumerate(groups):
+        if gi:
+            story.append(PageBreak())
+        for k in range(0, len(group), cols):
+            chunk = group[k:k + cols]
+            n = len(chunk)
+            # 行に1枚しか無いときは全幅に広げて余白を作らない
+            cellw = FRAME_W / n
+            cards = [make_card(i, st_, cellw - 4 * mm) for i, st_ in chunk]
+            row = Table([cards], colWidths=[cellw] * n)
+            row.setStyle(TableStyle([
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4 * mm),
+            ]))
+            story.append(row)
 
     return _render(manual, story, font)
 
