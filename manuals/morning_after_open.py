@@ -39,7 +39,7 @@ MANUAL = {
                 {"image": "02-gas-meter.jpg", "caption": "ガスメーター（屋上）"},
                 {"image": "03-electric-meter.jpg", "caption": "電気メーター（屋上）"},
             ],
-            "image_height_mm": 52,
+            "image_height_mm": 80,
         },
         {
             "title": "ボイラーエラーチェック",
@@ -47,7 +47,7 @@ MANUAL = {
                 "ボイラー<b>2台</b>（A・B）のエラーをチェックする。",
             ],
             "image": "04-boiler.jpg",
-            "image_height_mm": 80,
+            "image_height_mm": 72,
         },
         {
             "title": "男子浴室　補充・交換",
@@ -56,7 +56,7 @@ MANUAL = {
                 "サウナ除菌水もチェックし、交換する。",
             ],
             "placeholder": True,
-            "image_height_mm": 80,
+            "image_height_mm": 72,
             "page_break_after": True,
         },
         {
