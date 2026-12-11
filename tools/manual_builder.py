@@ -405,7 +405,24 @@ def build_pdf_grid(manual):
         text = [Paragraph(l, st["body"]) for l in step["lines"]]
         h = step.get("image_height_mm", default_h) * mm
 
-        if step.get("image"):
+        if step.get("images"):
+            n_img = len(step["images"])
+            cell = (inner_w - 4 * mm) / n_img
+            photos, caps = [], []
+            for item in step["images"]:
+                photos.append(_fit_image(os.path.join(imgdir, item["image"]),
+                                         cell - 3 * mm, h))
+                caps.append(Paragraph(item.get("caption", ""), st["cap"]))
+            art = Table([photos, caps], colWidths=[cell] * n_img)
+            art.setStyle(TableStyle([
+                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                ("VALIGN", (0, 0), (-1, 0), "MIDDLE"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, 0), 1 * mm),
+            ]))
+        elif step.get("image"):
             art = _fit_image(os.path.join(imgdir, step["image"]), inner_w - 8 * mm, h)
         elif step.get("placeholder"):
             # 写真らしい形（4:3程度）に収め、セル内で中央に置く
@@ -447,8 +464,23 @@ def build_pdf_grid(manual):
     for gi, group in enumerate(groups):
         if gi:
             story.append(PageBreak())
-        for k in range(0, len(group), cols):
-            chunk = group[k:k + cols]
+        # full_width の手順は単独の行にし、それ以外は cols 枚ずつ並べる
+        chunks, cur = [], []
+        for item in group:
+            if item[1].get("full_width"):
+                if cur:
+                    chunks.append(cur)
+                    cur = []
+                chunks.append([item])
+            else:
+                cur.append(item)
+                if len(cur) == cols:
+                    chunks.append(cur)
+                    cur = []
+        if cur:
+            chunks.append(cur)
+
+        for chunk in chunks:
             n = len(chunk)
             # 行に1枚しか無いときは全幅に広げて余白を作らない
             cellw = FRAME_W / n

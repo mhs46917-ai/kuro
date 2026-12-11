@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """メンテ朝作業（オープン以降） マニュアル定義（A4縦2枚・grid レイアウト）。
 
-写真は後から差し込む。各手順の "placeholder": True を
-"image": "<ファイル名>" に差し替えて再ビルドする。
-画像は docs/images/morning-after-open/ に置く。
+①②は写真入り。③〜⑧は写真を後から差し込むので空き枠のまま。
+写真が揃ったら該当手順の "placeholder": True を "image": "<ファイル名>" に
+差し替えて再ビルドする。画像は docs/images/morning-after-open/ に置く。
 
 ビルド: python3 tools/build_manual.py morning-after-open
 """
@@ -14,12 +14,12 @@ MANUAL = {
     "subtitle": "オープン後に行う点検・補充",
     "author": "株式会社ウェルアップ",
     "layout": "grid",
-    "image_max_height_mm": 76,
+    "image_max_height_mm": 52,
     "meta": [
         ["作業名", "メンテ朝作業（オープン以降）"],
         ["実施タイミング", "①〜⑥：オープン後でも可（目安 午前中）／⑦⑧：引継ぎ可"],
         ["様式", "A4縦 2枚"],
-        ["改訂日", "2026-12-10"],
+        ["改訂日", "2026-12-11"],
     ],
     "purpose": "オープン後に、メーター・ボイラー・備品・水質を順に点検して整える。",
     "notice": [
@@ -33,12 +33,21 @@ MANUAL = {
                 "1F外：<b>水道</b>メーターをチェックする。",
                 "屋上：<b>ガス・電気</b>メーターをチェックする。",
             ],
-            "placeholder": True,
+            "full_width": True,
+            "images": [
+                {"image": "01-water-meter.jpg", "caption": "水道メーター（1F外）"},
+                {"image": "02-gas-meter.jpg", "caption": "ガスメーター（屋上）"},
+                {"image": "03-electric-meter.jpg", "caption": "電気メーター（屋上）"},
+            ],
+            "image_height_mm": 52,
         },
         {
             "title": "ボイラーエラーチェック",
-            "lines": ["ボイラーのエラーをチェックする。"],
-            "placeholder": True,
+            "lines": [
+                "ボイラー<b>2台</b>（A・B）のエラーをチェックする。",
+            ],
+            "image": "04-boiler.jpg",
+            "image_height_mm": 80,
         },
         {
             "title": "男子浴室　補充・交換",
@@ -47,12 +56,13 @@ MANUAL = {
                 "サウナ除菌水もチェックし、交換する。",
             ],
             "placeholder": True,
+            "image_height_mm": 80,
+            "page_break_after": True,
         },
         {
             "title": "4Fプール　水温・塩素",
             "lines": ["4Fプールの<b>水温</b>と<b>塩素</b>をチェックする。"],
             "placeholder": True,
-            "page_break_after": True,
         },
         {
             "title": "2F女子トイレチェック",

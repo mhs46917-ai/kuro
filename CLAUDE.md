@@ -48,6 +48,10 @@
   - 写真を後から差し込む手順は `"image"` の代わりに `"placeholder": True` と書くと、
     その大きさの空き枠が入る。写真が揃ったら `"image": "<ファイル名>"` に差し替えて再ビルドする
     （例：`manuals/morning_maintenance.py`）
+  - `image` の代わりに `images`（`{"image":…, "caption":…}` の配列）を書くと、1枚のカードの中に
+    写真が横並びで入る。3枚を並べるなら `"full_width": True` で行を専有させる
+    （例：`manuals/morning_after_open.py` のメーターチェック）
+  - `full_width` を付けた手順は単独の行になり、次の手順から新しい行が始まる
   - `image` も `placeholder` も無い手順は写真欄なしのカードになる
   - `"page_break_after": True` を手順に書くと、そこでページを分けられる
     （例：`manuals/morning_maintenance.py` は⑤の後で切って5手順ずつ）
