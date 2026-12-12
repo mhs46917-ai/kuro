@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """メンテ朝作業（オープン以降） マニュアル定義（A4縦2枚・grid レイアウト）。
 
-①②は写真入り。③〜⑧は写真を後から差し込むので空き枠のまま。
+①②③は写真入り。④〜⑧は写真を後から差し込むので空き枠のまま。
 写真が揃ったら該当手順の "placeholder": True を "image": "<ファイル名>" に
 差し替えて再ビルドする。画像は docs/images/morning-after-open/ に置く。
 
@@ -52,10 +52,10 @@ MANUAL = {
         {
             "title": "男子浴室　補充・交換",
             "lines": [
-                "男子浴室のシャンプー等をチェックし、交換する。",
+                "シャンプー等は<b>写真のライン以下</b>で補充・交換する。",
                 "サウナ除菌水もチェックし、交換する。",
             ],
-            "placeholder": True,
+            "image": "05-bath-supplies.jpg",
             "image_height_mm": 72,
             "page_break_after": True,
         },
