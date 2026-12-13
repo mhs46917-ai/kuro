@@ -37,7 +37,7 @@ MANUAL = {
                 {"image": "02a-sauna-panel.jpg", "caption": "サウナ操作盤"},
                 {"image": "02b-aircon-lighting.jpg", "caption": "空調・照明パネル"},
             ],
-            "image_height_mm": 46,
+            "image_height_mm": 54,
         },
         {
             "title": "※冬季　暖房・換気",
@@ -47,12 +47,13 @@ MANUAL = {
                 "3-4Fプール通路：ヒーター<b>ON</b>",
             ],
             "placeholder": True,
+            "image_height_mm": 24,
         },
         {
             "title": "3F機械　ヘアキャッチャー清掃",
             "lines": ["内風呂のヘアキャッチャーを清掃する。"],
             "image": "04-haircatcher.jpg",
-            "image_height_mm": 46,
+            "image_height_mm": 54,
         },
         {
             "title": "2Fジム・AURAスタジオ",
@@ -63,6 +64,7 @@ MANUAL = {
             ],
             "placeholder": True,
             "page_break_after": True,
+            "image_height_mm": 24,
         },
         {
             "title": "黒タオル設置・固形塩素投入",
