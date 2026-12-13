@@ -413,10 +413,19 @@ def build_pdf_grid(manual):
                 photos.append(_fit_image(os.path.join(imgdir, item["image"]),
                                          cell - 3 * mm, h))
                 caps.append(Paragraph(item.get("caption", ""), st["cap"]))
-            art = Table([photos, caps], colWidths=[cell] * n_img)
+            # "keep_height": True なら写真の行を指定の高さで固定する（枠の大きさを変えない）
+            # 写真の行は写真自身の高さにし、固定する余白は最下行（キャプションの後ろ）に足す
+            row_h = None
+            rows_ = [photos, caps]
+            if step.get("keep_height"):
+                # 枠の高さ h を保つよう、写真＋キャプションの残りを空行で埋める
+                pic_h = max(getattr(ph, "drawHeight", h) for ph in photos)
+                rows_.append([Spacer(1, max(0, h - pic_h - 5 * mm))] * n_img)
+            art = Table(rows_, colWidths=[cell] * n_img, rowHeights=row_h)
             art.setStyle(TableStyle([
                 ("ALIGN", (0, 0), (-1, -1), "CENTER"),
-                ("VALIGN", (0, 0), (-1, 0), "MIDDLE"),
+                # keep_height のときは枠の上に詰める（余白は下へ）。通常は縦中央
+                ("VALIGN", (0, 0), (-1, 0), "TOP" if step.get("keep_height") else "MIDDLE"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 0),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                 ("TOPPADDING", (0, 0), (-1, -1), 0),

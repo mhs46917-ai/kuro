@@ -78,8 +78,12 @@ MANUAL = {
                 "黒タオルを設置する（水素水サーバー2、男女洗面台各3）。",
                 "男女水風呂に<b>固形塩素</b>を投入する。",
             ],
-            "placeholder": True,
-            "image_height_mm": 80,
+            "images": [
+                {"image": "06a-hydrogen-server.jpg", "caption": "水素水サーバー"},
+                {"image": "06b-washstand.jpg", "caption": "洗面台"},
+            ],
+            "keep_height": True,
+            "image_height_mm": 77,
             "column": 1,
         },
         {
