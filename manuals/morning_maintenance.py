@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """メンテ朝作業（男性オープン前） マニュアル定義（A4縦2枚・grid レイアウト）。
 
-手順②〜⑧は写真を後から差し込むため、空き枠だけ確保してある。
+手順③⑤⑥⑦は写真を後から差し込むため、空き枠だけ確保してある。
 写真が用意できたら docs/images/morning-maintenance/ に置き、各手順の
 "placeholder": True を "image": "<ファイル名>" に差し替えて再ビルドする。
 
@@ -14,7 +14,7 @@ MANUAL = {
     "subtitle": "オープン前の巡回・点検手順",
     "author": "株式会社ウェルアップ",
     "layout": "grid",
-    "image_max_height_mm": 40,
+    "image_max_height_mm": 34,
     "meta": [
         ["作業名", "メンテ朝作業（男性オープン前）"],
         ["実施タイミング", "男性浴室オープン前"],
@@ -33,7 +33,11 @@ MANUAL = {
                 "男女サウナを<b>ON</b>にする。",
                 "照明・エアコンを確認する。",
             ],
-            "placeholder": True,
+            "images": [
+                {"image": "02a-sauna-panel.jpg", "caption": "サウナ操作盤"},
+                {"image": "02b-aircon-lighting.jpg", "caption": "空調・照明パネル"},
+            ],
+            "image_height_mm": 46,
         },
         {
             "title": "※冬季　暖房・換気",
@@ -47,7 +51,8 @@ MANUAL = {
         {
             "title": "3F機械　ヘアキャッチャー清掃",
             "lines": ["内風呂のヘアキャッチャーを清掃する。"],
-            "placeholder": True,
+            "image": "04-haircatcher.jpg",
+            "image_height_mm": 46,
         },
         {
             "title": "2Fジム・AURAスタジオ",
@@ -80,7 +85,7 @@ MANUAL = {
         {
             "title": "男女内湯　塩素測定",
             "lines": ["男女内湯の<b>塩素を測定</b>し、ピッチを変更する。"],
-            "placeholder": True,
+            "image": "08-pitch.jpg",
             "image_height_mm": 80,
         },
         {
