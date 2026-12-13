@@ -26,6 +26,7 @@ MANUAL = {
         {
             "title": "1F外　駐輪場チェーン開",
             "lines": ["駐輪場のチェーンを開ける。"],
+            "column": 1,
         },
         {
             "title": "事務所　サウナ・照明・空調",
@@ -38,6 +39,7 @@ MANUAL = {
                 {"image": "02b-aircon-lighting.jpg", "caption": "空調・照明パネル"},
             ],
             "image_height_mm": 54,
+            "column": 1,
         },
         {
             "title": "※冬季　暖房・換気",
@@ -47,13 +49,16 @@ MANUAL = {
                 "3-4Fプール通路：ヒーター<b>ON</b>",
             ],
             "placeholder": True,
-            "image_height_mm": 24,
+            "placeholder_full": True,
+            "image_height_mm": 80,
+            "column": 1,
         },
         {
             "title": "3F機械　ヘアキャッチャー清掃",
             "lines": ["内風呂のヘアキャッチャーを清掃する。"],
             "image": "04-haircatcher.jpg",
             "image_height_mm": 54,
+            "column": 2,
         },
         {
             "title": "2Fジム・AURAスタジオ",
@@ -65,6 +70,7 @@ MANUAL = {
             "placeholder": True,
             "page_break_after": True,
             "image_height_mm": 24,
+            "column": 2,
         },
         {
             "title": "黒タオル設置・固形塩素投入",
@@ -74,6 +80,7 @@ MANUAL = {
             ],
             "placeholder": True,
             "image_height_mm": 80,
+            "column": 1,
         },
         {
             "title": "男女浴室　お湯出し・補充",
@@ -83,12 +90,14 @@ MANUAL = {
             ],
             "placeholder": True,
             "image_height_mm": 80,
+            "column": 1,
         },
         {
             "title": "男女内湯　塩素測定",
             "lines": ["男女内湯の<b>塩素を測定</b>し、ピッチを変更する。"],
             "image": "08-pitch.jpg",
             "image_height_mm": 80,
+            "column": 2,
         },
         {
             "title": "女子浴室　補充",
@@ -98,10 +107,12 @@ MANUAL = {
             ],
             "image": "09-bath-supplies.jpg",
             "image_height_mm": 80,
+            "column": 2,
         },
         {
             "title": "女子更衣室　ゴミチェック",
             "lines": ["女子更衣室のゴミをチェックする。"],
+            "column": 2,
         },
     ],
 }

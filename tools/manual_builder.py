@@ -425,8 +425,12 @@ def build_pdf_grid(manual):
         elif step.get("image"):
             art = _fit_image(os.path.join(imgdir, step["image"]), inner_w - 8 * mm, h)
         elif step.get("placeholder"):
-            # 写真らしい形（4:3程度）に収め、セル内で中央に置く
-            art = _placeholder(min(inner_w - 8 * mm, h * 4 / 3), h, st["ph"])
+            # 既定は写真らしい4:3程度の形。"placeholder_full": True ならセル幅いっぱいに
+            # 指定の高さまで伸ばす（写真を複数枚貼る手順で、縦に広い枠が欲しいとき）
+            if step.get("placeholder_full"):
+                art = _placeholder(inner_w - 8 * mm, h, st["ph"])
+            else:
+                art = _placeholder(min(inner_w - 8 * mm, h * 4 / 3), h, st["ph"])
         else:
             art = None
 
@@ -464,6 +468,42 @@ def build_pdf_grid(manual):
     for gi, group in enumerate(groups):
         if gi:
             story.append(PageBreak())
+        # 手順に "column" の指定があるページは、列ごとに独立して上から積む。
+        # 行の高さに引きずられないので、短いカード（①）の直下に次のカードが来る。
+        if any(it[1].get("column") for it in group):
+            col_stacks = [[] for _ in range(cols)]
+            for it in group:
+                c = max(1, min(cols, it[1].get("column", 1))) - 1
+                col_stacks[c].append(it)
+            cellw = FRAME_W / cols
+            inner_w = cellw - 4 * mm
+            col_tables = []
+            for stack in col_stacks:
+                rows_ = []
+                for idx, st_ in stack:
+                    rows_.append([make_card(idx, st_, inner_w)])
+                    rows_.append([Spacer(1, 4 * mm)])
+                if not rows_:
+                    rows_ = [[Spacer(1, 1)]]
+                t = Table(rows_, colWidths=[inner_w])
+                t.setStyle(TableStyle([
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                    ("TOPPADDING", (0, 0), (-1, -1), 0),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+                ]))
+                col_tables.append(t)
+            wrapper = Table([col_tables], colWidths=[cellw] * cols)
+            wrapper.setStyle(TableStyle([
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]))
+            story.append(wrapper)
+            continue
+
         # full_width の手順は単独の行にし、それ以外は cols 枚ずつ並べる
         chunks, cur = [], []
         for item in group:
