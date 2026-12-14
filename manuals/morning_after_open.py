@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """メンテ朝作業（オープン以降） マニュアル定義（A4縦2枚・grid レイアウト）。
 
-①②③は写真入り。⑥〜⑧は写真を後から差し込むので空き枠のまま。
-写真が揃ったら該当手順の "placeholder": True を "image": "<ファイル名>" に
-差し替えて再ビルドする。画像は docs/images/morning-after-open/ に置く。
+①〜⑤は写真入り。⑥〜⑨は写真なしの文字だけのカード。
+写真を足すときは該当手順に "image": "<ファイル名>" を書いて再ビルドする。
+画像は docs/images/morning-after-open/ に置く。
 
 ビルド: python3 tools/build_manual.py morning-after-open
 """
@@ -83,8 +83,6 @@ MANUAL = {
                 "前日の床マットを1Fへ降ろす。",
                 "フロントのバスタオル、メンテ交換用の床マットを補充する。",
             ],
-            "placeholder": True,
-            "image_height_mm": 46,
         },
         {
             "title": "引継可　ゴミ回収",
@@ -92,14 +90,10 @@ MANUAL = {
                 "<b>男子更衣室・ラウンジ・2Fジム</b>のゴミをチェックする。",
                 "<b>溜まっていたら回収</b>する。",
             ],
-            "placeholder": True,
-            "image_height_mm": 46,
         },
         {
             "title": "引継可　1F自販機ゴミ",
             "lines": ["1F自販機のゴミをチェックする。"],
-            "placeholder": True,
-            "image_height_mm": 46,
         },
         {
             "title": "事務所　洗濯物",
