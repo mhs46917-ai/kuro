@@ -4,6 +4,7 @@
 レイアウト・配色はすべてここに集約しているので、マニュアルを増やすときは
 manuals/ にデータを1ファイル足すだけでよい。
 """
+import io
 import os
 import re
 
@@ -213,10 +214,27 @@ def _placeholder(width, height, style, label="写真"):
     return t
 
 
+# PDFに埋め込む写真の解像度（dpi）。紙に出る大きさに対して十分な値に縮め、ファイルを軽くする。
+# 元の写真ファイルは変えない。環境変数 MANUAL_IMAGE_DPI で変更できる（0 なら縮めない）
+PDF_IMAGE_DPI = int(os.environ.get("MANUAL_IMAGE_DPI", "200"))
+PDF_IMAGE_QUALITY = 80
+
+
 def _fit_image(path, max_w, max_h):
-    w, h = PILImage.open(path).size
-    scale = min(max_w / w, max_h / h)
-    return Image(path, width=w * scale, height=h * scale)
+    with PILImage.open(path) as im:
+        w, h = im.size
+        scale = min(max_w / w, max_h / h)
+        disp_w, disp_h = w * scale, h * scale          # 紙面上の大きさ（pt）
+        if PDF_IMAGE_DPI > 0:
+            need_w = int(disp_w / 72 * PDF_IMAGE_DPI) + 1
+            if need_w < w:                              # 必要な画素数より大きいときだけ縮める
+                small = im.convert("RGB").resize(
+                    (need_w, max(1, round(h * need_w / w))), PILImage.LANCZOS)
+                buf = io.BytesIO()
+                small.save(buf, "JPEG", quality=PDF_IMAGE_QUALITY, optimize=True)
+                buf.seek(0)
+                return Image(buf, width=disp_w, height=disp_h)
+    return Image(path, width=disp_w, height=disp_h)
 
 
 def _page_footer(manual, font):
