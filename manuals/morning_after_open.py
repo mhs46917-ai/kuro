@@ -67,7 +67,7 @@ MANUAL = {
         {
             "title": "2F女子トイレチェック",
             "lines": ["2Fの女子トイレをチェックする。"],
-            "placeholder": True,
+            "image": "06-womens-restroom.jpg",
         },
         {
             "title": "ストックルーム",

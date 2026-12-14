@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """メンテ朝作業（男性オープン前） マニュアル定義（A4縦2枚・grid レイアウト）。
 
-手順③⑤⑥⑦は写真を後から差し込むため、空き枠だけ確保してある。
+手順③⑦は写真を後から差し込むため、空き枠だけ確保してある。
 写真が用意できたら docs/images/morning-maintenance/ に置き、各手順の
 "placeholder": True を "image": "<ファイル名>" に差し替えて再ビルドする。
 
@@ -67,9 +67,12 @@ MANUAL = {
                 "AURAスタジオ：ヒーター<b>ON</b>確認、加湿器<b>ON</b>",
                 "温度・湿度をチェックする。",
             ],
-            "placeholder": True,
+            "images": [
+                {"image": "05a-gym-lighting-panel.jpg", "caption": "ジム照明スイッチ"},
+                {"image": "05b-aura-breaker.jpg", "caption": "AURAスタジオ分電盤"},
+            ],
             "page_break_after": True,
-            "image_height_mm": 24,
+            "image_height_mm": 60,
             "column": 2,
         },
         {
