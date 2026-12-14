@@ -405,7 +405,28 @@ def build_pdf_grid(manual):
         text = [Paragraph(l, st["body"]) for l in step["lines"]]
         h = step.get("image_height_mm", default_h) * mm
 
-        if step.get("images"):
+        if step.get("images") and step.get("stack"):
+            # "stack": True なら写真を縦に積む。1枚あたりの高さは image_height_mm（既定は h）で、
+            # 幅はセル幅いっぱいまで使う。横並びより1枚を大きく保てる
+            rows_ = []
+            for item in step["images"]:
+                # 写真ごとに "height_mm" を指定でき、無ければ手順の高さ h を使う
+                ih = item.get("height_mm", None)
+                pic = _fit_image(os.path.join(imgdir, item["image"]), inner_w - 8 * mm,
+                                 ih * mm if ih else h)
+                rows_.append([pic])
+                if item.get("caption"):
+                    rows_.append([Paragraph(item["caption"], st["cap"])])
+                rows_.append([Spacer(1, 1.5 * mm)])
+            art = Table(rows_, colWidths=[inner_w - 4 * mm])
+            art.setStyle(TableStyle([
+                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]))
+        elif step.get("images"):
             n_img = len(step["images"])
             cell = (inner_w - 4 * mm) / n_img
             photos, caps = [], []

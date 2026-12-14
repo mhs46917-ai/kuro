@@ -57,7 +57,7 @@ MANUAL = {
             "title": "3F機械　ヘアキャッチャー清掃",
             "lines": ["内風呂のヘアキャッチャーを清掃する。"],
             "image": "04-haircatcher.jpg",
-            "image_height_mm": 54,
+            "image_height_mm": 50,
             "column": 2,
         },
         {
@@ -68,9 +68,10 @@ MANUAL = {
                 "温度・湿度をチェックする。",
             ],
             "images": [
-                {"image": "05a-gym-lighting-panel.jpg", "caption": "ジム照明スイッチ"},
-                {"image": "05b-aura-breaker.jpg", "caption": "AURAスタジオ分電盤"},
+                {"image": "05a-gym-lighting-panel.jpg", "caption": "ジム照明スイッチ", "height_mm": 50},
+                {"image": "05b-aura-breaker.jpg", "caption": "AURAスタジオ分電盤", "height_mm": 60},
             ],
+            "stack": True,
             "page_break_after": True,
             "image_height_mm": 60,
             "column": 2,
