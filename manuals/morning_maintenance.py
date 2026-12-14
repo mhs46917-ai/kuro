@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """メンテ朝作業（男性オープン前） マニュアル定義（A4縦2枚・grid レイアウト）。
 
-手順③⑦は写真を後から差し込むため、空き枠だけ確保してある。
+手順⑦は写真を後から差し込むため、空き枠だけ確保してある。
 写真が用意できたら docs/images/morning-maintenance/ に置き、各手順の
 "placeholder": True を "image": "<ファイル名>" に差し替えて再ビルドする。
 
@@ -48,9 +48,15 @@ MANUAL = {
                 "5F機械室：換気扇2台<b>OFF</b>／4F機械室：水温チェック",
                 "3-4Fプール通路：ヒーター<b>ON</b>",
             ],
-            "placeholder": True,
-            "placeholder_full": True,
-            "image_height_mm": 80,
+            "images": [
+                {"image": "03a-fan-control.jpg", "caption": "ファンコントロール"},
+                {"image": "03b-machine-room-door.jpg", "caption": "プール機械室"},
+                {"image": "03c-exhaust-fan-panel.jpg", "caption": "有圧扇制御盤"},
+                {"image": "03d-corridor-heater.jpg", "caption": "ヒーターのスイッチ"},
+                {"image": "03e-machine-room-panel.jpg", "caption": "機械室の操作パネル"},
+            ],
+            "per_row": 3,
+            "image_height_mm": 33,
             "column": 1,
         },
         {

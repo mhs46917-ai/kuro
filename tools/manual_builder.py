@@ -426,6 +426,39 @@ def build_pdf_grid(manual):
                 ("TOPPADDING", (0, 0), (-1, -1), 0),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
             ]))
+        elif step.get("images") and step.get("per_row"):
+            # "per_row": N なら写真をN枚ずつ並べて何段かに折り返す（枚数が多い手順用）。
+            # 最後の段が足りなくても、各写真の幅は揃える
+            per = step["per_row"]
+            cell = (inner_w - 4 * mm) / per
+            cap_style = ParagraphStyle("capsmall", fontName=font, fontSize=7.5, leading=9,
+                                       alignment=1, textColor=NAVY)
+            items = step["images"]
+            tiers = []
+            for k in range(0, len(items), per):
+                chunk = items[k:k + per]
+                photos = [_fit_image(os.path.join(imgdir, it["image"]), cell - 3 * mm, h)
+                          for it in chunk] + [""] * (per - len(chunk))
+                caps = [Paragraph(it.get("caption", ""), cap_style) for it in chunk] \
+                       + [""] * (per - len(chunk))
+                t = Table([photos, caps], colWidths=[cell] * per)
+                t.setStyle(TableStyle([
+                    ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                    ("TOPPADDING", (0, 0), (-1, -1), 0),
+                    ("BOTTOMPADDING", (0, 0), (-1, 0), 1 * mm),
+                    ("BOTTOMPADDING", (0, 1), (-1, 1), 2 * mm),
+                ]))
+                tiers.append([t])
+            art = Table(tiers, colWidths=[inner_w - 4 * mm])
+            art.setStyle(TableStyle([
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]))
         elif step.get("images"):
             n_img = len(step["images"])
             cell = (inner_w - 4 * mm) / n_img

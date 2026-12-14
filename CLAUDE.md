@@ -67,6 +67,9 @@
   - 余白が足りないとき、全体の `image_max_height_mm` を下げると**写真入りの手順まで縮む**。
     写真待ちの空き枠にだけ手順ごとの `image_height_mm` を書いて小さくし、写真入りの寸法は
     PDFの画像寸法を測って前の版と比べる（`pypdfium2` の `get_bounds()` で測れる）
+  - 写真が多い手順は `images` に `"per_row": 3` を足すと、3枚ずつ折り返して並ぶ（最後の段が
+    足りなくても幅は揃う）。1枚あたり約24×32mmになるので、位置が分かればよい写真向け。
+    キャプションは写真から読めるラベルだけにする（例：`manuals/morning_maintenance.py` の③）
   - `image` も `placeholder` も無い手順は写真欄なしのカードになる
   - `"page_break_after": True` を手順に書くと、そこでページを分けられる
     （例：`manuals/morning_maintenance.py` は⑤の後で切って5手順ずつ）
