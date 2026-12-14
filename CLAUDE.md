@@ -64,6 +64,9 @@
     載せたいときに使う。写真ごとに `"height_mm"` で高さを指定できる（例：`manuals/morning_maintenance.py` の⑤）
   - 縦積みは1枚あたりが大きくなる分、同じ列の他の手順を押し出す。**ある手順の写真を大きくしたら、
     同じ列の写真を何mm縮めたかも比べる**こと（④を54→50mmに縮めて⑤の2枚を元の大きさに保った）
+  - 余白が足りないとき、全体の `image_max_height_mm` を下げると**写真入りの手順まで縮む**。
+    写真待ちの空き枠にだけ手順ごとの `image_height_mm` を書いて小さくし、写真入りの寸法は
+    PDFの画像寸法を測って前の版と比べる（`pypdfium2` の `get_bounds()` で測れる）
   - `image` も `placeholder` も無い手順は写真欄なしのカードになる
   - `"page_break_after": True` を手順に書くと、そこでページを分けられる
     （例：`manuals/morning_maintenance.py` は⑤の後で切って5手順ずつ）

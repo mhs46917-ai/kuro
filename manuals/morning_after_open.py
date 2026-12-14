@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """メンテ朝作業（オープン以降） マニュアル定義（A4縦2枚・grid レイアウト）。
 
-①②③は写真入り。④〜⑧は写真を後から差し込むので空き枠のまま。
+①②③は写真入り。⑥〜⑧は写真を後から差し込むので空き枠のまま。
 写真が揃ったら該当手順の "placeholder": True を "image": "<ファイル名>" に
 差し替えて再ビルドする。画像は docs/images/morning-after-open/ に置く。
 
@@ -61,13 +61,21 @@ MANUAL = {
         },
         {
             "title": "4Fプール　水温・塩素",
-            "lines": ["4Fプールの<b>水温</b>と<b>塩素</b>をチェックする。"],
-            "placeholder": True,
+            "lines": [
+                "<b>現地で</b>水温と塩素を確認する。",
+                "写真は水温・塩素の<b>調整場所</b>（数値は撮影時）。",
+            ],
+            "images": [
+                {"image": "04a-pool-temp-panel.jpg", "caption": "水温：制御盤の温調器"},
+                {"image": "04b-chlorine-meter.jpg", "caption": "塩素：残留塩素濃度計"},
+            ],
+            "image_height_mm": 52,
         },
         {
             "title": "2F女子トイレチェック",
             "lines": ["2Fの女子トイレをチェックする。"],
             "image": "06-womens-restroom.jpg",
+            "image_height_mm": 52,
         },
         {
             "title": "ストックルーム",
@@ -76,6 +84,7 @@ MANUAL = {
                 "フロントのバスタオル、メンテ交換用の床マットを補充する。",
             ],
             "placeholder": True,
+            "image_height_mm": 46,
         },
         {
             "title": "引継可　ゴミ回収",
@@ -84,11 +93,13 @@ MANUAL = {
                 "<b>溜まっていたら回収</b>する。",
             ],
             "placeholder": True,
+            "image_height_mm": 46,
         },
         {
             "title": "引継可　1F自販機ゴミ",
             "lines": ["1F自販機のゴミをチェックする。"],
             "placeholder": True,
+            "image_height_mm": 46,
         },
         {
             "title": "事務所　洗濯物",
