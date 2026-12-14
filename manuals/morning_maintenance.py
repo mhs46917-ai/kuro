@@ -102,8 +102,11 @@ MANUAL = {
                 "男女浴室の洗面台・シャワーのお湯を出す。",
                 "ティッシュ等を補充する。",
             ],
-            "placeholder": True,
-            "image_height_mm": 80,
+            "images": [
+                {"image": "07a-bath-washing-area.jpg", "caption": "浴室（洗い場・シャワー）", "height_mm": 46},
+                {"image": "07b-washstand.jpg", "caption": "洗面台（ティッシュ等）", "height_mm": 50},
+            ],
+            "stack": True,
             "column": 1,
         },
         {
