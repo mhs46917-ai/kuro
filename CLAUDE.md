@@ -35,3 +35,4 @@ Set conventions the user asks for:
 - Sizes are given as a percent of standard: 80% = `--margin 0.168`, 70% = `0.21`, 90% = `0.127`. "No-text ones at 70%" after an 80% set meant 70% of their current size: `0.2676`.
 - "テキスト文字あり、なしで並び替え": text stickers first, then no-text (including ones whose text was erased), each in original order. The main/tab cell keeps its new number.
 - Check a grey-background contact sheet before sending: captions all outlined, no white rims on characters, eye whites and bubbles not transparent.
+- Sheets whose captions are BELOW the character (the other tools assume captions above): `tools/erase_text_bottom.py SRC DST` erases them; `tools/build_bottom.py WORKDIR MARGIN N_TEXT MAIN_IDX` builds the ZIP with the caption outlined (the default CLI would outline the head instead).
