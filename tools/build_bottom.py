@@ -5,6 +5,9 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]
 from pathlib import Path
 from PIL import Image, ImageOps
 import line_sticker.processor as P
+sys.path.insert(0, str(Path(__file__).parent))
+from _common import keep_enclosed_white
+keep_enclosed_white()  # keep fills/eye whites/doors that match the background
 from line_sticker.constants import MAIN_SIZE, TAB_SIZE, STICKER_MAX_SIZE
 S = Path(sys.argv[1]); margin = float(sys.argv[2]); n_text = int(sys.argv[3]); main_i = int(sys.argv[4])
 out = S / "out"; out.mkdir(exist_ok=True)
