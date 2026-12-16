@@ -4,6 +4,7 @@ from scipy import ndimage as ndi
 # 使い方 (ローカルPCで実行):
 #   pip install pillow numpy scipy
 #   python make_line_stamps.py --src 画像フォルダ(1.webp〜5.webp) --out 出力フォルダ --scale 0.7
+#   出力: line_stamp_70/ に ZIP・PNG・ファイル一覧・preview.html(スマホ用プレビュー)
 ap=argparse.ArgumentParser()
 ap.add_argument('--src',required=True); ap.add_argument('--out',required=True)
 ap.add_argument('--scale',type=float,default=0.7)
@@ -132,10 +133,10 @@ for i,n in enumerate(seq,1):
 v=allres[MAIN]
 render(v['F'],v['alpha'],v['chz']|v['txz'],SCALE,240,240).save(OUT+'/zip_contents/main.png',optimize=True)
 render(v['F'],v['alpha'],v['chz'],SCALE,96,74,ref=v['chz']|v['txz']).save(OUT+'/zip_contents/tab.png',optimize=True)
-with open(OUT+'/ファイル一覧.txt','w') as f:
+with open(OUT+'/ファイル一覧.txt','w',encoding='utf-8') as f:
     for r in rows: f.write(f'{r[0]}\t{r[1]}\t{r[2]}\n')
     f.write('main.png\tいまつめてる(テキストあり) 240x240\ntab.png\tいまつめてる(テキストなし) 96x74\n')
-zn=f'{OUT}/line_stamp_{int(SCALE*100)}.zip'
+zn=f'{OUT}/line_stamp_{int(round(SCALE*100))}.zip'
 with zipfile.ZipFile(zn,'w',zipfile.ZIP_DEFLATED) as z:
     for fn in sorted(os.listdir(OUT+'/zip_contents')): z.write(f'{OUT}/zip_contents/{fn}',fn)
 # contact sheet on checker-ish colored bg
@@ -146,4 +147,51 @@ for bgname,bgc in [('pink',(255,214,230)),('dark',(40,40,50))]:
         im=Image.open(f'{OUT}/zip_contents/{fn}').resize((CW//2,CH//2),Image.LANCZOS)
         sheet.paste(im,((i%cols)*CW//2,(i//cols)*CH//2),im)
     sheet.save(f'{OUT}/preview_{bgname}.png')
+# スマホ用プレビューページ (zip_contents の画像を相対パスで表示)
+def cards(lst):
+    return '\n'.join(f'<figure><img loading="lazy" src="zip_contents/{r[0]}" alt="{r[1]}"><figcaption>{r[0][:2]} {r[1]}</figcaption></figure>' for r in lst)
+wtr=[r for r in rows if r[2]=='テキストあり']; tlr=[r for r in rows if r[2]=='テキストなし']
+pct=int(round(SCALE*100))
+html=f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINEスタンプ プレビュー({pct}%)</title>
+<meta name="claude:search" content="A preview gallery of 40 transparent-background cat LINE stamps (370x320) plus the main and tab images. Tap a stamp to enlarge it, and switch the backdrop between white, pink, dark and checkered to check the cut-out edges. Also called a sticker sheet or stamp preview.">
+<style>
+:root{{--bg:#fff}}
+body{{margin:0;font-family:system-ui,sans-serif;background:#f4f4f4;color:#333}}
+header{{position:sticky;top:0;z-index:5;background:#fffe;padding:10px 12px;border-bottom:1px solid #ddd}}
+h1{{font-size:16px;margin:0 0 8px}}
+.bg button{{border:1px solid #bbb;border-radius:16px;padding:6px 12px;margin-right:6px;background:#fff;font-size:13px;color:#333}}
+.bg button.on{{background:#333;color:#fff}}
+h2{{font-size:14px;margin:16px 12px 6px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0 12px}}
+figure{{margin:0;border-radius:10px;overflow:hidden;background:var(--bg);border:1px solid #ddd}}
+figure img{{width:100%;display:block;cursor:zoom-in}}
+figcaption{{font-size:12px;text-align:center;padding:4px;background:#fff;color:#333}}
+.small{{display:flex;gap:12px;padding:0 12px;align-items:flex-end}}
+#zoom{{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}}
+#zoom img{{width:min(92vw,740px);background:var(--bg);border-radius:12px}}
+</style></head><body>
+<header><h1>LINEスタンプ プレビュー({pct}%)</h1>
+<div class="bg"><button class="on" data-b="#fff">白</button><button data-b="#ffd6e6">ピンク</button><button data-b="#282832">黒</button><button data-b="chk">市松</button></div></header>
+<h2>main / tab</h2>
+<div class="small"><figure><img src="zip_contents/main.png" alt="main" style="width:120px"><figcaption>main 240×240</figcaption></figure><figure><img src="zip_contents/tab.png" alt="tab" style="width:96px"><figcaption>tab 96×74</figcaption></figure></div>
+<h2>テキストあり({wtr[0][0][:2]}–{wtr[-1][0][:2]})</h2><div class="grid">
+{cards(wtr)}
+</div>
+<h2>テキストなし({tlr[0][0][:2]}–{tlr[-1][0][:2]})</h2><div class="grid">
+{cards(tlr)}
+</div>
+<div style="height:24px"></div>
+<div id="zoom"><img alt=""></div>
+<script>
+const r=document.documentElement;
+const CHK='conic-gradient(#ccc 25%,#fff 0 50%,#ccc 0 75%,#fff 0) 0 0/16px 16px';
+document.querySelectorAll('.bg button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.bg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');r.style.setProperty('--bg',b.dataset.b==='chk'?CHK:b.dataset.b)}});
+const z=document.getElementById('zoom');
+document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{{z.querySelector('img').src=i.src;z.style.display='flex'}});
+z.onclick=()=>z.style.display='none';
+</script></body></html>"""
+with open(OUT+'/preview.html','w',encoding='utf-8') as f: f.write(html)
 print('done',zn)
